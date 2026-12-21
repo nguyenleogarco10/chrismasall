@@ -298,9 +298,9 @@
   $('#music-toggle').addEventListener('click', () => setMusic(!musicOn));
 
   /* ---------- Calendar ---------- */
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//May10 Doan Thanh nien//Noel 2026//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-    'UID:noel-2026-doan-thanh-nien-may10@may10', 'DTSTAMP:20261221T000000Z', 'DTSTART:20261224T020000Z', 'DTEND:20261224T033000Z',
-    'SUMMARY:Chương trình Giáng sinh 2026 – Đoàn Thanh niên TCT May 10', 'LOCATION:Khu vực chung tầng 3\\, Tổng công ty May 10',
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//May10//Noel 2026//VI', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+    'UID:noel-2026-may10@may10', 'DTSTAMP:20261221T000000Z', 'DTSTART:20261224T020000Z', 'DTEND:20261224T033000Z',
+    'SUMMARY:Chương trình Giáng sinh 2026 – Tổng công ty May 10', 'LOCATION:Khu vực chung tầng 3\\, Tổng công ty May 10',
     'DESCRIPTION:9h00 sáng thứ Năm 24/12/2026 tại Khu vực chung tầng 3.', 'BEGIN:VALARM', 'TRIGGER:-PT30M', 'ACTION:DISPLAY', 'DESCRIPTION:Chương trình Giáng sinh', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   $('#add-calendar').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
 

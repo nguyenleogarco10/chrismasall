@@ -1,10 +1,9 @@
 # Thư mời Giáng sinh 2026 — Toàn thể CBCNV Tầng 3 Vui Vẻ
 
-Thư mời điện tử Chương trình Giáng sinh 2026 của Đoàn Thanh niên Tổng công ty May 10, dành riêng cho **Toàn thể CBCNV Tầng 3 Vui Vẻ** (Tổng công ty May 10).
+Thư mời điện tử Chương trình Giáng sinh 2026 của Tổng công ty May 10, dành riêng cho **Toàn thể CBCNV Tầng 3 Vui Vẻ** (Tổng công ty May 10).
 
 - **Thời gian:** 9h00, thứ Năm, ngày 24/12/2026
 - **Địa điểm:** Khu vực chung tầng 3
-- **Người mời:** Ông Nguyễn Vinh Quang — Bí thư Đoàn Thanh niên Tổng công ty May 10
 
 Trải nghiệm: phong thư đỏ niêm phong sáp → giấy mời → chương trình. Tuyết rơi, cây thông lấp lánh, dây đèn, xe tuần lộc bay ngang trăng, nhạc chuông (tùy chọn), nút tạm dừng hoạt ảnh và hỗ trợ giảm chuyển động. Nút "Thêm vào lịch" tải file .ics.
 
