@@ -21,24 +21,17 @@
     <div class="aurora"><i></i><i></i><i></i></div>
     <div class="stars" id="stars"></div>
     <div class="moon"><i></i></div>
-    <div class="sleigh-flight"><svg class="sleigh" viewBox="0 0 360 110" id="sleigh"></svg></div>
-    <div class="string-lights" id="string-lights"></div>
-    <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="hill-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8cf"/><stop offset="1" stop-color="#47678a"/></linearGradient>
-        <linearGradient id="hill-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf5"/><stop offset="1" stop-color="#8fa9c4"/></linearGradient>
-        <linearGradient id="hill-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d9ea"/></linearGradient>
-      </defs>
-      <path d="M0 120 C180 70 330 90 470 110 S760 60 930 95 S1250 70 1440 100 V260 H0Z" fill="url(#hill-far)" opacity=".55"/>
-      <g class="far-pines" fill="#24425f" opacity=".75" id="far-pines"></g>
-      <path d="M0 170 C220 120 420 150 640 160 S1040 120 1200 140 S1380 150 1440 145 V260 H0Z" fill="url(#hill-mid)" opacity=".85"/>
-      <path d="M0 215 C260 180 520 205 760 200 S1200 185 1440 205 V260 H0Z" fill="url(#hill-near)"/>
-    </svg>
-    <div class="tree tree-left" data-tree="left"></div>
-    <div class="tree tree-right" data-tree="right"></div>
-    <div class="side-title"><span>NOEL 2026</span><p>Merry<br /><em>Christmas</em></p><div class="side-rule"></div><small>GIÁNG SINH AN LÀNH</small></div>
-    <div class="side-date"><span>24</span><span>THÁNG 12</span><i></i><small>9h00 sáng<br />Khu vực chung tầng 3</small></div>
+    <div class="shooting-star"></div>
+    <img class="village" src="assets/village.webp" alt="" width="2600" height="778" />
     <canvas class="snow" id="snow"></canvas>
+    <div class="string-lights" id="string-lights"></div>
+  </div>
+  <div class="decor" id="decor" aria-hidden="true">
+    <div class="hang" data-side="left" data-slot="0" style="--swing:4.6s;--delay:-1s"><i class="cord"></i><img src="assets/bauble_red.webp" alt="" width="487" height="583" /></div>
+    <div class="hang" data-side="left" data-slot="1" style="--swing:5.4s;--delay:-3s"><i class="cord"></i><img src="assets/bell.webp" alt="" width="383" height="492" /></div>
+    <div class="hang" data-side="right" data-slot="0" style="--swing:5s;--delay:-2s"><i class="cord"></i><img src="assets/bauble_gold.webp" alt="" width="487" height="583" /></div>
+    <img class="deco-tree" data-side="left" src="assets/tree.webp" alt="" width="955" height="1292" />
+    <img class="deco-snowman" data-side="right" src="assets/snowman.webp" alt="" width="828" height="987" />
   </div>
 
   <header class="topbar">
@@ -79,6 +72,7 @@
           </button>
         </div>
         <p class="cover-date"><span>24.12.2026</span><i></i><span>9h00 sáng</span></p>
+        <div class="cover-scene" aria-hidden="true"><img class="cs-tree" src="assets/tree.webp" alt="" width="955" height="1292" loading="lazy" /><img class="cs-snowman" src="assets/snowman.webp" alt="" width="828" height="987" loading="lazy" /></div>
       </div>
     </section>
 
@@ -139,12 +133,12 @@
           <li><time>10h15 – 10h30</time><p>Tiệc ngọt, chụp ảnh lưu niệm</p></li>
           <li><time>10h30</time><p>Kết thúc chương trình</p></li>
         </ol>
+        <img class="program-gifts" src="assets/gifts.webp" alt="" width="968" height="447" loading="lazy" />
         <footer class="program-footer"><button type="button" data-go="invitation"><span aria-hidden="true">←</span> Về giấy mời</button><a href="#" id="add-calendar" download="giang-sinh-may10-2026.ics">Thêm vào lịch <span aria-hidden="true">↓</span></a></footer>
       </article>
     </section>
   </main>
 
-  <footer class="site-footer"><span>24.12.2026 <i>·</i> ĐOÀN THANH NIÊN TCT MAY 10</span><span class="footer-wish">Merry Christmas &amp; Happy New Year 2027</span></footer>
   <div class="sr-only" id="page-status" role="status" aria-live="polite"></div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>

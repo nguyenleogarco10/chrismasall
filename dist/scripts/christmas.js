@@ -17,88 +17,6 @@
     $('#stars').append(star);
   }
 
-  const farPines = $('#far-pines');
-  for (let i = 0; i < 46; i++) {
-    const x = (i * 97 + 13) % 1440, h = 18 + (i * 13) % 26, base = 112 + Math.sin(x / 140) * 10;
-    const p = document.createElementNS(NS, 'path');
-    p.setAttribute('d', `M${x} ${base - h}L${x + h * .32} ${base}H${x - h * .32}Z`); farPines.append(p);
-  }
-
-  const treeSVG = seed => {
-    const cx = 150;
-    const tiers = [
-      { top: 210, bottom: 360, w: 142, n: 8 }, { top: 148, bottom: 288, w: 118, n: 7 },
-      { top: 92, bottom: 214, w: 92, n: 6 }, { top: 44, bottom: 144, w: 64, n: 5 }];
-    const palette = [['#ff6b78', '#c4162c', '#6d0a16'], ['#fff1b8', '#e0b04f', '#8a6418'], ['#d9f0ff', '#6fa8d8', '#24527f'], ['#f2fff6', '#56c08a', '#1b6b45']];
-    let defs = `<defs>
-      <linearGradient id="tg${seed}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2d8a57"/><stop offset=".55" stop-color="#1a5e3d"/><stop offset="1" stop-color="#0d3a26"/></linearGradient>
-      <linearGradient id="trunk${seed}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#4a2c12"/></linearGradient>
-      <radialGradient id="glow${seed}"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>`;
-    palette.forEach((c, i) => { defs += `<radialGradient id="o${seed}${i}" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="${c[0]}"/><stop offset=".5" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`; });
-    defs += '</defs>';
-    let body = `<ellipse cx="150" cy="${seed ? 404 : 400}" rx="150" ry="18" fill="#000" opacity=".25"/>
-      <rect x="134" y="350" width="32" height="44" rx="4" fill="url(#trunk${seed})"/>`;
-    tiers.forEach((t, ti) => {
-      let d = `M${cx} ${t.top}L${cx + t.w} ${t.bottom}`, snow = `M${cx + t.w} ${t.bottom}`;
-      const step = (2 * t.w) / t.n;
-      for (let k = 0; k < t.n; k++) {
-        const x1 = cx + t.w - step * k, x2 = x1 - step;
-        const seg = `Q${x1 - step / 2} ${t.bottom + 14} ${x2} ${t.bottom}`;
-        d += seg; snow += seg;
-      }
-      d += 'Z';
-      const gy = t.top + (t.bottom - t.top) * .52;
-      body += `<g class="tier" style="animation-delay:-${ti * .7}s">
-        <path d="${d}" fill="url(#tg${seed})"/>
-        <path d="M${cx} ${t.top}L${cx - t.w} ${t.bottom}" stroke="#4fb07a" stroke-width="2" opacity=".5"/>
-        <path d="${snow}" fill="none" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round" opacity=".92"/>
-        <path d="M${cx - 6} ${t.top + 6}L${cx} ${t.top}L${cx + 6} ${t.top + 6}" fill="none" stroke="#f2f8ff" stroke-width="5" stroke-linecap="round"/>
-        <path d="M${cx - t.w * .72} ${gy}Q${cx} ${t.bottom + 2} ${cx + t.w * .74} ${gy - 8}" fill="none" stroke="#e6c46c" stroke-width="1.2" opacity=".55"/>
-        <path class="garland" d="M${cx - t.w * .72} ${gy}Q${cx} ${t.bottom + 2} ${cx + t.w * .74} ${gy - 8}" fill="none" stroke="#fff2b0" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 12" style="filter:drop-shadow(0 0 3px #ffe28a)"/>
-      </g>`;
-    });
-    const spots = [[112, 128], [180, 118], [150, 175], [96, 196], [206, 190], [126, 240], [186, 236], [76, 268], [230, 262], [150, 300], [100, 322], [204, 318], [58, 342], [250, 340], [150, 252], [170, 80]];
-    spots.forEach(([x, y], i) => {
-      const r = 6 + ((i + seed) % 3) * 1.6, c = (i + seed * 2) % palette.length;
-      body += `<g class="ornament" style="animation-delay:-${((i * 0.37 + seed) % 3.2).toFixed(2)}s">
-        <rect x="${x - 2.5}" y="${y - r - 4}" width="5" height="4" rx="1" fill="#c9a24a"/>
-        <circle cx="${x}" cy="${y}" r="${r}" fill="url(#o${seed}${c})"/>
-        <circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .28}" fill="#fff" opacity=".75"/></g>`;
-    });
-    body += `<circle cx="150" cy="40" r="46" fill="url(#glow${seed})"/>
-      <g class="star-rays" opacity=".55">${Array.from({ length: 8 }, (_, i) => `<path d="M150 40 L146 -6 L154 -6Z" fill="#ffe7a1" transform="rotate(${i * 45} 150 40)"/>`).join('')}</g>
-      <path class="tree-star" d="M150 14l7.6 15.5 17 2.5-12.3 12 2.9 17L150 53l-15.2 8 2.9-17-12.3-12 17-2.5Z" fill="#ffd95e" stroke="#fff3c2" stroke-width="2" stroke-linejoin="round"/>`;
-    const gifts = seed
-      ? [[60, 362, 64, 44, '#1d6aa8', '#f6dfa0'], [184, 370, 56, 36, '#c4162c', '#f6dfa0'], [132, 380, 40, 26, '#e0b04f', '#c4162c']]
-      : [[44, 358, 72, 50, '#c4162c', '#f6dfa0'], [192, 366, 60, 42, '#1a6b45', '#e8c26a'], [128, 380, 46, 30, '#f2ead6', '#c4162c']];
-    gifts.forEach(([x, y, w, h, fill, ribbon]) => {
-      body += `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}"/>
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#glow${seed})" opacity=".18"/>
-        <rect x="${x - 3}" y="${y - 6}" width="${w + 6}" height="10" rx="2" fill="${fill}" stroke="#0002"/>
-        <rect x="${x + w / 2 - 4}" y="${y - 6}" width="8" height="${h + 6}" fill="${ribbon}"/>
-        <path d="M${x + w / 2} ${y - 6}c-14-14-24-2-12 4zM${x + w / 2} ${y - 6}c14-14 24-2 12 4z" fill="${ribbon}" stroke="#0002"/></g>`;
-    });
-    return `<svg viewBox="0 -10 300 430" xmlns="${NS}">${defs}${body}</svg>`;
-  };
-  document.querySelectorAll('[data-tree]').forEach((el, i) => { el.innerHTML = treeSVG(i); });
-
-  const deer = x => `<g class="deer" transform="translate(${x} 0)"><g>
-    <ellipse cx="0" cy="52" rx="19" ry="7.5"/>
-    <path d="M13 49 22 33" stroke-width="6" stroke-linecap="round" fill="none" stroke="currentColor"/>
-    <ellipse cx="27" cy="31" rx="7.5" ry="4.2" transform="rotate(14 27 31)"/>
-    <path d="M21 28 17 15M19 21l-6-3M24 27l2-13M25.5 19l6-4" stroke-width="1.7" stroke-linecap="round" fill="none" stroke="currentColor"/>
-    <path d="M11 56 24 62M7 57l11 8M-11 56l-13 5M-7 57l-12 8M-19 49l-6-3" stroke-width="2.6" stroke-linecap="round" fill="none" stroke="currentColor"/></g></g>`;
-  $('#sleigh').innerHTML = `<g fill="currentColor" color="#f7e3ad">
-    <g class="trail">${[0, 1, 2, 3, 4, 5].map(i => `<circle cx="${62 - i * 11}" cy="${78 + (i % 2) * 6}" r="${2.6 - i * .35}" fill="#fff6c8" style="animation-delay:-${i * .22}s"/>`).join('')}</g>
-    <g class="runner-bob">
-      <path d="M70 84c24 8 84 8 106-1 6-3 7-9 3-13" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M96 72v11M150 72v11" stroke="currentColor" stroke-width="2.4"/>
-      <path d="M78 64c-2-18 12-24 24-20l46 8c10 2 16-4 18-10 5 10-1 26-17 28L94 74c-9 0-15-3-16-10Z"/>
-      <circle cx="104" cy="44" r="10"/><circle cx="122" cy="42" r="11"/><circle cx="130" cy="28" r="6.2"/>
-      <path d="M124 25l12-3 9-8-4 13Z"/><circle cx="146" cy="13" r="2.6" fill="#fff"/>
-      <path d="M168 46Q198 40 222 48T272 48T324 44" stroke="currentColor" stroke-width="1" fill="none"/>
-    </g>${deer(222)}${deer(272)}${deer(322)}</g>`;
-
   const lights = $('#string-lights');
   const buildLights = () => {
     const w = innerWidth, span = w < 760 ? 120 : 180, sag = w < 760 ? 18 : 26, colors = ['#ff4d5e', '#ffd166', '#46d38b', '#5bb4ff', '#fff3d6'];
@@ -120,6 +38,53 @@
   const garland = $('.program-garland'), garlandColors = ['#ff4d5e', '#ffd166', '#46d38b', '#5bb4ff'];
   for (let i = 0; i < 22; i++) { const b = document.createElement('i'); b.style.color = garlandColors[i % 4]; b.style.animationDelay = `-${(i * .37 % 2).toFixed(2)}s`; garland.append(b); }
   document.querySelectorAll('.agenda li').forEach((li, i) => li.style.setProperty('--row', i));
+
+
+  /* ---------- Side decorations: placed only in free gutters ---------- */
+  const decor = $('#decor');
+  const decoTree = decor.querySelector('.deco-tree'), decoSnow = decor.querySelector('.deco-snowman');
+  const hangs = [...decor.querySelectorAll('.hang')];
+  const show = (el, on) => el.classList.toggle('on', on);
+  const layoutDecor = () => {
+    const vw = document.documentElement.clientWidth, vh = innerHeight, topY = compact.matches ? 60 : 66;
+    const target = current === 'cover' ? $('#cover-content') : current === 'invitation' ? fit : $('#program-card');
+    let contentW = target.offsetWidth;
+    if (current === 'invitation') contentW += 2 * 46 * (parseFloat(getComputedStyle(fit).getPropertyValue('--paper-scale')) || 1); // holly sprigs stick out
+    const gutter = (vw - contentW) / 2 - 28; // free width on each side
+    const sides = { left: { el: decoTree, ratio: 955 / 1292, maxW: 380, hFrac: 0.74 }, right: { el: decoSnow, ratio: 828 / 987, maxW: 320, hFrac: 0.6 } };
+    let anyHidden = false;
+    for (const [side, cfg] of Object.entries(sides)) {
+      const w = Math.floor(Math.min(gutter, cfg.maxW, (vh - topY - 40) * cfg.hFrac * cfg.ratio));
+      const visible = w >= 150;
+      show(cfg.el, visible); anyHidden ||= !visible;
+      let topOfDeco = vh;
+      if (visible) {
+        cfg.el.style.width = `${w}px`;
+        const x = Math.max(8, (gutter - w) / 2 + 8);
+        cfg.el.style.left = side === 'left' ? `${x}px` : 'auto'; cfg.el.style.right = side === 'right' ? `${x}px` : 'auto';
+        topOfDeco = vh - w / cfg.ratio;
+      }
+      // hanging ornaments above the figure
+      hangs.filter(h => h.dataset.side === side).forEach((h, i) => {
+        const size = Math.min(84, gutter * 0.34) * (i ? 0.85 : 1);
+        const cord = Math.min(i ? 70 : 150, topOfDeco - topY - size * 1.3 - 30 - (i ? 0 : 0));
+        const ok = gutter >= 110 && size >= 46 && cord >= 24;
+        show(h, ok);
+        if (!ok) return;
+        const x = Math.max(10, gutter * (i ? 0.62 : 0.2));
+        h.style.width = `${size}px`; h.style.setProperty('--cord', `${cord}px`);
+        h.style.left = side === 'left' ? `${x}px` : 'auto'; h.style.right = side === 'right' ? `${x}px` : 'auto';
+      });
+    }
+    // the moon sits in the right gutter, beside the hanging ornament, never behind content
+    const moon = document.querySelector('.moon'), moonSize = Math.min(120, gutter * 0.42);
+    if (!compact.matches && moonSize >= 60) {
+      moon.style.display = ''; moon.style.width = `${moonSize}px`; moon.style.right = `${Math.max(12, gutter * 0.55 - moonSize / 2)}px`; moon.style.left = 'auto'; moon.style.top = `${topY + 50}px`;
+    } else moon.style.display = 'none';
+    document.body.classList.toggle('decor-inline', anyHidden && current === 'cover');
+    decor.classList.add('ready');
+  };
+  addEventListener('resize', layoutDecor, { passive: true });
 
   /* ---------- Snow ---------- */
   const canvas = $('#snow'), ctx = canvas.getContext('2d');
@@ -162,7 +127,7 @@
     const scale = Math.min((innerWidth - 120) / stack.offsetWidth, 1.06);
     fit.style.setProperty('--paper-scale', scale); fit.style.setProperty('--paper-height', `${stack.offsetHeight}px`);
   };
-  new ResizeObserver(fitPaper).observe(paper);
+  new ResizeObserver(() => { fitPaper(); layoutDecor(); }).observe(paper);
   addEventListener('resize', fitPaper, { passive: true }); document.fonts.ready.then(fitPaper);
 
   /* ---------- Animation helpers ---------- */
@@ -199,7 +164,7 @@
     if (next !== 'cover') opened = true;
     $(`#${next}`).hidden = false; $(`#${next}`).inert = false; updateNav();
     if (historyChange) history.pushState({ view: next }, '', viewHashes[next]);
-    fitPaper(); scrollTo({ top: next === 'invitation' ? savedLetterScroll : 0, behavior: 'instant' });
+    fitPaper(); layoutDecor(); scrollTo({ top: next === 'invitation' ? savedLetterScroll : 0, behavior: 'instant' });
     if (next === 'program') document.querySelectorAll('.agenda li').forEach(li => { li.style.animation = 'none'; void li.offsetWidth; li.style.animation = ''; });
     const entering = next === 'invitation'
       ? [{ opacity: 0, transform: 'translateY(60px) scale(.9) rotateX(14deg)' }, { opacity: 1, transform: 'translateY(-6px) scale(1.01) rotateX(0)', offset: .7 }, { opacity: 1, transform: 'none' }]
@@ -360,4 +325,5 @@
   const directView = Object.keys(viewHashes).find(view => viewHashes[view] === location.hash);
   if (directView && directView !== 'cover') { opened = true; swapView(directView, { historyChange: false, focus: false }); }
   else { updateNav(); $('#cover-content').classList.add('page-in'); }
+  layoutDecor(); document.fonts.ready.then(layoutDecor);
 })();
