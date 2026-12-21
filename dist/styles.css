@@ -337,3 +337,5 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after,body
 .cover-scene .cs-tree{width:42%;max-width:230px}.cover-scene .cs-snowman{width:34%;max-width:190px}
 body.decor-inline .cover-scene{display:flex}
 .program-gifts{display:block;width:min(70%,420px);height:auto;margin:6px auto -6px;filter:drop-shadow(0 12px 14px #0008)}
+.envelope-inscription em{font-size:14px;font-weight:600;letter-spacing:.16em}
+@media (max-width:760px){.envelope-inscription em{font-size:11px;letter-spacing:.1em}}
